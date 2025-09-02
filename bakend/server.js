@@ -20,18 +20,18 @@ mongoose.connect(process.env.MONGO_URI)
 const Todo = mongoose.model("Todo", TodoSchema);
 
 // ✅ Routes
-app.get("/todos", async (req, res) => {
+app.get("/api/todos", async (req, res) => {
   const todos = await Todo.find();
   res.json(todos);
 });
 
-app.post("/todos", async (req, res) => {
+app.post("/api/todos", async (req, res) => {
   const todo = new Todo({ task: req.body.task });
   await todo.save();
   res.json(todo);
 });
 
-app.put("/todos/:id", async (req, res) => {
+app.put("/api/todos/:id", async (req, res) => {
   const { task, completed } = req.body;
   const todo = await Todo.findByIdAndUpdate(
     req.params.id,
@@ -41,10 +41,9 @@ app.put("/todos/:id", async (req, res) => {
   res.json(todo);
 });
 
-app.delete("/todos/:id", async (req, res) => {
+app.delete("/api/todos/:id", async (req, res) => {
   await Todo.findByIdAndDelete(req.params.id);
   res.json({ message: "Todo deleted" });
 });
 
-// ✅ Start server
-app.listen(5000, () => console.log("Server running on port 5000"));
+module.exports = app;
